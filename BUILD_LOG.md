@@ -2,6 +2,12 @@
 
 ## Decisions
 
+### 2026-06-16 — Supabase 단일 프로젝트 공유
+
+**결정**: `codes` 테이블을 `the_3_letters_codes`로 rename. `SITE_URL` env를 optional로 변경하고 `siteUrl()` 헬퍼 추가(VERCEL_PROJECT_PRODUCTION_URL → localhost 순 자동 분기).
+**이유**: Supabase 1개 프로젝트에 여러 MVP를 공유할 때 테이블 충돌 방지. `SITE_URL`을 배포 플랫폼 자동 변수로 대체해 CI/배포 env 관리 단순화.
+**트레이드오프**: 테이블명이 길어지나 공유 DB에서의 충돌 방지가 더 중요한 트레이드오프.
+
 ### 2026-06-16 — 메모리 기반 rate limit 선택
 
 **결정**: `Map<string, number>`로 코드 기준 30초 rate limit 구현.

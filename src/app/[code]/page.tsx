@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getCode } from "@/features/code/queries";
 import { normalizeCode } from "@/features/code/schema";
-import { env } from "@/lib/env";
+import { siteUrl } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +37,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${env.SITE_URL}/${code}`,
+      url: `${siteUrl()}/${code}`,
       images: [`/${code}/opengraph-image`],
     },
     twitter: {

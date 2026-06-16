@@ -4,7 +4,7 @@ import type { Code } from "./schema";
 
 export async function getCode(code: string): Promise<Code | null> {
   const { data, error } = await db
-    .from("codes")
+    .from("the_3_letters_codes")
     .select("*")
     .eq("code", code)
     .maybeSingle();
@@ -20,7 +20,7 @@ export async function getCode(code: string): Promise<Code | null> {
 
 export async function getRecentCodes(limit = 60): Promise<Code[]> {
   const { data, error } = await db
-    .from("codes")
+    .from("the_3_letters_codes")
     .select("*")
     .order("created_at", { ascending: false })
     .limit(limit);

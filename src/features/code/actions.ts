@@ -41,7 +41,7 @@ async function insertCode(
   message: string,
 ): Promise<Result<ClaimedCode, ClaimError>> {
   const { data, error } = await db
-    .from("codes")
+    .from("the_3_letters_codes")
     .insert({ code, name, message })
     .select()
     .maybeSingle();

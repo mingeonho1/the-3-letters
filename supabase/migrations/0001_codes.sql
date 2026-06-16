@@ -1,6 +1,6 @@
 -- codes: 3글자 코드 영구 소유 기록
 -- code PK 자체가 중복을 방지하므로 RPC 불필요
-create table if not exists codes (
+create table if not exists the_3_letters_codes (
   code        text        primary key,
   name        text        not null,
   message     text        not null,
@@ -11,11 +11,11 @@ create table if not exists codes (
 );
 
 -- RLS 활성화
-alter table codes enable row level security;
+alter table the_3_letters_codes enable row level security;
 
 -- 읽기: 공개
-create policy "public can select codes"
-  on codes for select
+create policy "public can select the_3_letters_codes"
+  on the_3_letters_codes for select
   using (true);
 
 -- 쓰기: service_role(secret-key)은 RLS를 bypass하므로 anon 차단으로 충분.
