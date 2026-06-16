@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
+import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,9 +10,7 @@ export const metadata: Metadata = {
   },
   description:
     "AAA부터 ZZZ까지 17,576개의 3글자 코드 중 하나를 영원히 차지하세요.",
-  metadataBase: new URL(
-    process.env.SITE_URL ?? "https://placeholder.example.com",
-  ),
+  metadataBase: new URL(siteUrl()),
   openGraph: {
     siteName: "The Three Letters",
     locale: "ko_KR",
