@@ -54,7 +54,8 @@ async function insertCode(
   }
 
   if (!data) {
-    // ON CONFLICT DO NOTHING 시 data null → 이미 소유됨
+    // maybeSingle()이 null을 반환하는 경우: insert 후 select 결과가 없을 때
+    // (23505 외의 경로로 행이 존재하지 않는 예외적 상황)
     return { ok: false, error: "TAKEN" };
   }
 

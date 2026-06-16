@@ -69,7 +69,7 @@ export default async function CodePage({
           이 코드를 영구히 차지할 수 있어요.
         </p>
         <Link
-          href={`/?code=${code}`}
+          href="/"
           className="h-12 rounded-xl bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-strong"
         >
           {code} 차지하기

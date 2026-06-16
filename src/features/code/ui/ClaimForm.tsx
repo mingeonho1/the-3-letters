@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { track } from "@vercel/analytics";
 import { claimCode } from "../actions";
 import type { ClaimedCode, ClaimError } from "../actions";
 import { normalizeCode } from "../schema";
@@ -74,6 +75,7 @@ export function ClaimForm({ onSuccess }: Props) {
     startTransition(async () => {
       const result = await claimCode({ code, name, message });
       if (result.ok) {
+        track("code_claimed", { code });
         setFormState({ stage: "success", claimed: result.value });
         onSuccess(result.value);
       } else {
